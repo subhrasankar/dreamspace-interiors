@@ -17,10 +17,13 @@ def _normalize_database_url(url: str | None) -> str:
     return url
 
 
+_DEV_INSECURE_SECRET_KEY = "dev-only-insecure-key-change-in-production"
+
+
 class Config:
     """Base configuration shared across all environments."""
 
-    SECRET_KEY = os.environ.get("SECRET_KEY") or "dev-only-insecure-key-change-in-production"
+    SECRET_KEY = os.environ.get("SECRET_KEY") or _DEV_INSECURE_SECRET_KEY
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
@@ -80,7 +83,7 @@ class ProductionConfig(Config):
         """Load production secrets dynamically from env and forbid SQLite/default keys."""
         secret = os.environ.get("SECRET_KEY", "").strip()
         raw_db_url = os.environ.get("DATABASE_URL", "").strip()
-        if not secret or secret == Config.SECRET_KEY:
+        if not secret or secret == _DEV_INSECURE_SECRET_KEY:
             raise RuntimeError(
                 "Production startup blocked: SECRET_KEY environment variable must be set."
             )

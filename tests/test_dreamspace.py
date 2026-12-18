@@ -53,6 +53,14 @@ def test_production_config_requires_secret_and_postgres(monkeypatch):
     assert prod_app.config["SQLALCHEMY_DATABASE_URI"].startswith("postgresql+psycopg://")
     assert prod_app.config["SESSION_COOKIE_SECURE"] is True
 
+    # Simulate Render boot where SECRET_KEY is already in os.environ before config import
+    import importlib
+    import config
+
+    importlib.reload(config)
+    config.ProductionConfig.apply_and_validate(prod_app)
+    assert prod_app.config["SECRET_KEY"] == "strong-random-production-secret-123"
+
 
 # ---------------------------------------------------------------------------
 # Authentication Tests (Scenarios 1 - 5, 15, 29)

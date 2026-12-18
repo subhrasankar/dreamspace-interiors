@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content_wrapper %}
+<div class="ds-dashboard-shell">
+    <aside class="ds-sidebar" aria-label="Administrator dashboard navigation">
+        <div class="px-2 pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+            <span class="ds-sidebar-title d-block px-0 pb-1">Studio Admin</span>
+            <div class="fw-semibold text-white">{{ current_user.full_name }}</div>
+            <div class="small text-light text-opacity-50 text-truncate">{{ current_user.email }}</div>
+        </div>
+
+        <nav class="nav flex-column flex-grow-1">
+            <a href="{{ url_for('admin.dashboard') }}" class="ds-sidebar-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin.services') }}" class="ds-sidebar-link {% if request.endpoint in ('admin.services', 'admin.create_service', 'admin.edit_service') %}active{% endif %}">
+                <i class="bi bi-palette"></i><span>Manage Services</span>
+            </a>
+            <a href="{{ url_for('admin.customers') }}" class="ds-sidebar-link {% if request.endpoint in ('admin.customers', 'admin.customer_detail') %}active{% endif %}">
+                <i class="bi bi-people"></i><span>Manage Customers</span>
+            </a>
+            <a href="{{ url_for('admin.enquiries') }}" class="ds-sidebar-link {% if request.endpoint in ('admin.enquiries', 'admin.enquiry_detail') %}active{% endif %}">
+                <i class="bi bi-envelope-open"></i><span>Manage Enquiries</span>
+            </a>
+            <a href="{{ url_for('admin.appointments') }}" class="ds-sidebar-link {% if request.endpoint in ('admin.appointments', 'admin.appointment_detail') %}active{% endif %}">
+                <i class="bi bi-calendar2-check"></i><span>Manage Appointments</span>
+            </a>
+        </nav>
+
+        <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="ds-sidebar-link text-warning">
+                    <i class="bi bi-box-arrow-right"></i><span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="ds-dashboard-main">
+        {% include "_partials/flash_messages.html" %}
+        {% block admin_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

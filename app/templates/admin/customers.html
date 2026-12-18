@@ -1,0 +1,60 @@
+{% extends "admin/_layout.html" %}
+
+{% block title %}Manage Customers | {{ business_name }}{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="ds-eyebrow mb-1">Client Directory</span>
+        <h1 class="h2 mb-0">Manage Customers</h1>
+    </div>
+    <form method="GET" action="{{ url_for('admin.customers') }}" class="d-flex gap-2" role="search">
+        <label for="admin-customer-search" class="visually-hidden">Search customers</label>
+        <input id="admin-customer-search" type="search" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Name, email, or phone...">
+        <button type="submit" class="btn btn-ds-primary btn-sm">Search</button>
+        {% if search_query %}
+            <a href="{{ url_for('admin.customers') }}" class="btn btn-ds-outline btn-sm">Reset</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="ds-card overflow-hidden">
+    {% if customers %}
+    <div class="table-responsive">
+        <table class="table ds-table mb-0">
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Registration Date</th>
+                    <th>Bookings / Enquiries</th>
+                    <th class="text-end">Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td class="fw-semibold">#{{ customer.id }}</td>
+                    <td class="fw-medium">{{ customer.full_name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td class="small text-muted">{{ customer.created_at.strftime('%d %b %Y') }}</td>
+                    <td class="small">
+                        <span class="me-2">{{ customer.appointments.count() }} appts</span>
+                        <span class="text-muted">{{ customer.enquiries.count() }} enq</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ url_for('admin.customer_detail', customer_id=customer.id) }}" class="btn btn-ds-outline btn-sm">View Profile</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="p-5 text-center text-muted">No customer accounts matched your search.</div>
+    {% endif %}
+</div>
+{% endblock %}

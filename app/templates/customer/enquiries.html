@@ -1,0 +1,91 @@
+{% extends "customer/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}My Enquiries | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="mb-4">
+    <span class="ds-eyebrow mb-1">Studio Correspondence</span>
+    <h1 class="h2 mb-1">My Enquiries</h1>
+    <p class="small text-muted mb-0">Submit a new project enquiry or inspect status updates and studio responses to your past questions.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="ds-card p-4">
+            <h2 class="h4 mb-3">Submit New Enquiry</h2>
+            <form method="POST" action="{{ url_for('customer.enquiries') }}" class="needs-validation" data-prevent-double-submit novalidate>
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.subject.label(class="form-label") }}
+                    {{ form.subject(class="form-control" + (" is-invalid" if form.subject.errors else ""), placeholder="e.g., Wardrobe sizing & veneer quote", required=True) }}
+                    {% for err in form.subject.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.message.label(class="form-label") }}
+                    {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else ""), rows=4, placeholder="Describe your question or project scope...", required=True) }}
+                    {% for err in form.message.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-ds-primary w-100">
+                    <i class="bi bi-send me-2"></i>Submit Enquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="ds-card overflow-hidden">
+            <div class="p-4 border-bottom">
+                <h2 class="h4 mb-0">Submitted Enquiries ({{ enquiries|length }})</h2>
+            </div>
+            {% if enquiries %}
+            <div class="table-responsive">
+                <table class="table ds-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Subject</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th class="text-end">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enq in enquiries %}
+                        <tr>
+                            <td class="fw-semibold">#{{ enq.id }}</td>
+                            <td>
+                                <div class="fw-medium">{{ enq.subject }}</div>
+                                <small class="text-muted">{{ enq.message[:65] }}{% if enq.message|length > 65 %}...{% endif %}</small>
+                            </td>
+                            <td class="small text-muted">{{ enq.created_at.strftime('%d %b %Y') }}</td>
+                            <td>
+                                {{ status_badge(enq.status) }}
+                                {% if enq.admin_response %}
+                                    <div class="small text-success mt-1"><i class="bi bi-reply-fill"></i> Reply posted</div>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ url_for('customer.enquiry_detail', enquiry_id=enq.id) }}" class="btn btn-ds-outline btn-sm">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-5 text-center">
+                <i class="bi bi-chat-dots fs-1 text-muted d-block mb-2"></i>
+                <p class="text-muted small mb-0">You have not submitted any enquiries yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

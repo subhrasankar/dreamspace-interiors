@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="ds-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="ds-eyebrow">Portal Access</span>
+                        <h1 class="h2 mb-2">Sign In to DreamSpace</h1>
+                        <p class="small text-muted mb-0">
+                            Access your customer consultation portal or studio administrator dashboard.
+                        </p>
+                    </div>
+
+                    <form method="POST" action="{{ request.full_path if request.args.get('next') else url_for('auth.login') }}" class="needs-validation" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), type="email", placeholder="you@example.com", required=True, autofocus=True) }}
+                            {% for err in form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.password.label(class="form-label") }}
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Enter your password", required=True) }}
+                            {% for err in form.password.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-check mb-4">
+                            {{ form.remember_me(class="form-check-input") }}
+                            {{ form.remember_me.label(class="form-check-label small text-muted") }}
+                        </div>
+
+                        <button type="submit" class="btn btn-ds-primary w-100 btn-lg mb-3">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </button>
+
+                        <p class="text-center small text-muted mb-0">
+                            New to DreamSpace Interiors?
+                            <a href="{{ url_for('auth.register') }}" class="fw-semibold text-decoration-none">Create a customer account</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

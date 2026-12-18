@@ -1,0 +1,4 @@
+{% macro status_badge(status) -%}
+    {% set css_key = status|replace(' ', '-') %}
+    <span class="badge badge-status badge-{{ css_key }}">{{ status }}</span>
+{%- endmacro %}

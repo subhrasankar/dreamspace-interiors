@@ -1,0 +1,34 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploaded files (keep directory structure via .gitkeep)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

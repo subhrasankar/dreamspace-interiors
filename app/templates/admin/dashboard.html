@@ -1,0 +1,196 @@
+{% extends "admin/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}Admin Dashboard | {{ business_name }}{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="ds-eyebrow mb-1">Studio Operations</span>
+        <h1 class="h2 mb-1">Administrator Dashboard</h1>
+        <p class="small text-muted mb-0">Live overview of customers, services, enquiries, and consultation bookings.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('admin.create_service') }}" class="btn btn-ds-gold btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Add Service
+        </a>
+        <a href="{{ url_for('admin.appointments', status='PENDING') }}" class="btn btn-ds-primary btn-sm">
+            <i class="bi bi-hourglass-split me-1"></i>Review Pending ({{ pending_appointments }})
+        </a>
+    </div>
+</div>
+
+<!-- Live Statistics Grid -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Total Customers</div>
+            <div class="ds-stat-value">{{ total_customers }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Total Services</div>
+            <div class="ds-stat-value">{{ total_services }}</div>
+            <small class="text-muted">{{ active_services }} active</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Total Enquiries</div>
+            <div class="ds-stat-value">{{ total_enquiries }}</div>
+            <small class="text-muted">{{ open_enquiries }} open</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Appointments</div>
+            <div class="ds-stat-value">{{ total_appointments }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Pending</div>
+            <div class="ds-stat-value text-warning">{{ pending_appointments }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="ds-stat-card h-100">
+            <div class="small text-muted mb-1">Confirmed</div>
+            <div class="ds-stat-value text-success">{{ confirmed_appointments }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Appointment Status Overview & Quick Navigation -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="ds-card p-4 h-100">
+            <h2 class="h4 mb-3">Appointment Status Overview</h2>
+            <div class="row g-3 text-center">
+                <div class="col-6 col-sm">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="mb-1">{{ status_badge('PENDING') }}</div>
+                        <div class="fs-4 fw-bold">{{ pending_appointments }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="mb-1">{{ status_badge('CONFIRMED') }}</div>
+                        <div class="fs-4 fw-bold">{{ confirmed_appointments }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="mb-1">{{ status_badge('COMPLETED') }}</div>
+                        <div class="fs-4 fw-bold">{{ completed_appointments }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="mb-1">{{ status_badge('REJECTED') }}</div>
+                        <div class="fs-4 fw-bold">{{ rejected_appointments }}</div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm">
+                    <div class="p-3 rounded-3 bg-light border">
+                        <div class="mb-1">{{ status_badge('CANCELLED') }}</div>
+                        <div class="fs-4 fw-bold">{{ cancelled_appointments }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="ds-card p-4 h-100 bg-beige border-0">
+            <h2 class="h4 mb-3">Quick Navigation</h2>
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('admin.appointments') }}" class="btn btn-ds-primary btn-sm text-start">
+                    <i class="bi bi-calendar2-check me-2"></i>All Appointment Bookings
+                </a>
+                <a href="{{ url_for('admin.enquiries') }}" class="btn btn-ds-outline btn-sm text-start">
+                    <i class="bi bi-envelope-open me-2"></i>Customer Enquiries
+                </a>
+                <a href="{{ url_for('admin.services') }}" class="btn btn-ds-outline btn-sm text-start">
+                    <i class="bi bi-palette me-2"></i>Service Catalogue
+                </a>
+                <a href="{{ url_for('admin.customers') }}" class="btn btn-ds-outline btn-sm text-start">
+                    <i class="bi bi-people me-2"></i>Registered Customers
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings & Recent Enquiries -->
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="ds-card overflow-hidden h-100">
+            <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                <h2 class="h4 mb-0">Recent Bookings</h2>
+                <a href="{{ url_for('admin.appointments') }}" class="small fw-semibold text-decoration-none">Manage All</a>
+            </div>
+            {% if recent_bookings %}
+            <div class="table-responsive">
+                <table class="table ds-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Slot</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in recent_bookings %}
+                        <tr>
+                            <td class="fw-semibold">#{{ appt.id }}</td>
+                            <td>{{ appt.user.full_name }}</td>
+                            <td class="small">{{ appt.service.service_name }}</td>
+                            <td class="small">
+                                {{ appt.appointment_date.strftime('%d %b %Y') }}<br>
+                                <span class="text-muted">{{ appt.appointment_time }}</span>
+                            </td>
+                            <td>{{ status_badge(appt.status) }}</td>
+                            <td class="text-end">
+                                <a href="{{ url_for('admin.appointment_detail', appointment_id=appt.id) }}" class="btn btn-ds-outline btn-sm">Inspect</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted small">No customer appointments have been submitted yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="ds-card overflow-hidden h-100">
+            <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                <h2 class="h4 mb-0">Recent Customer Enquiries</h2>
+                <a href="{{ url_for('admin.enquiries') }}" class="small fw-semibold text-decoration-none">Manage All</a>
+            </div>
+            {% if recent_enquiries %}
+            <div class="list-group list-group-flush">
+                {% for enq in recent_enquiries %}
+                <a href="{{ url_for('admin.enquiry_detail', enquiry_id=enq.id) }}" class="list-group-item list-group-item-action p-3">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="small">{{ enq.subject }}</strong>
+                        {{ status_badge(enq.status) }}
+                    </div>
+                    <div class="small text-muted mt-1">{{ enq.customer_name }} &bull; {{ enq.created_at.strftime('%d %b %Y') }}</div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted small">No enquiries recorded yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

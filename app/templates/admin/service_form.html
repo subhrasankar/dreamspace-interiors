@@ -1,0 +1,97 @@
+{% extends "admin/_layout.html" %}
+
+{% block title %}{{ page_title }} | {{ business_name }}{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+    <a href="{{ url_for('admin.services') }}" class="small text-decoration-none">&larr; Back to Manage Services</a>
+    <h1 class="h2 mt-1 mb-0">{{ page_title }}</h1>
+</div>
+
+<div class="ds-card p-4 p-md-5" style="max-width: 860px;">
+    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="row g-3">
+            <div class="col-md-8">
+                {{ form.service_name.label(class="form-label") }}
+                {{ form.service_name(class="form-control" + (" is-invalid" if form.service_name.errors else ""), required=True) }}
+                {% for err in form.service_name.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.price.label(class="form-label") }}
+                {{ form.price(class="form-control" + (" is-invalid" if form.price.errors else ""), type="number", step="0.01", min="0", required=True) }}
+                {% for err in form.price.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                {{ form.short_description.label(class="form-label") }}
+                {{ form.short_description(class="form-control" + (" is-invalid" if form.short_description.errors else ""), required=True) }}
+                {% for err in form.short_description.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), rows=4, required=True) }}
+                {% for err in form.description.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                {{ form.features.label(class="form-label") }}
+                {{ form.features(class="form-control" + (" is-invalid" if form.features.errors else ""), rows=4, placeholder="2D layout drawings&#10;3D photorealistic renders&#10;Turnkey site supervision") }}
+                <div class="form-text">Enter one deliverable or highlight per line.</div>
+                {% for err in form.features.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                {{ form.consultation_info.label(class="form-label") }}
+                {{ form.consultation_info(class="form-control" + (" is-invalid" if form.consultation_info.errors else ""), required=True) }}
+                {% for err in form.consultation_info.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6">
+                {{ form.image_url.label(class="form-label") }}
+                {{ form.image_url(class="form-control" + (" is-invalid" if form.image_url.errors else ""), placeholder="/static/images/residential-interior.jpg or https://...") }}
+                {% for err in form.image_url.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6">
+                {{ form.image_file.label(class="form-label") }}
+                {{ form.image_file(class="form-control" + (" is-invalid" if form.image_file.errors else ""), accept=".jpg,.jpeg,.png,.webp") }}
+                {% for err in form.image_file.errors %}
+                    <div class="invalid-feedback d-block">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-12">
+                <div class="form-check form-switch mt-2">
+                    {{ form.is_active(class="form-check-input") }}
+                    {{ form.is_active.label(class="form-check-label") }}
+                </div>
+            </div>
+
+            <div class="col-12 pt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-ds-primary">
+                    <i class="bi bi-save me-1"></i>Save Service
+                </button>
+                <a href="{{ url_for('admin.services') }}" class="btn btn-ds-outline">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

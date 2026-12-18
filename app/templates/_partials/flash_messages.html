@@ -1,0 +1,24 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="ds-flash-stack" aria-live="polite">
+            {% for category, message in messages %}
+                {% set alert_class = 'info' if category == 'message' else category %}
+                <div class="alert alert-{{ alert_class }} alert-dismissible fade show shadow-sm border-0" role="alert">
+                    <div class="d-flex align-items-center gap-2">
+                        {% if alert_class == 'success' %}
+                            <i class="bi bi-check-circle-fill"></i>
+                        {% elif alert_class == 'danger' %}
+                            <i class="bi bi-exclamation-octagon-fill"></i>
+                        {% elif alert_class == 'warning' %}
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        {% else %}
+                            <i class="bi bi-info-circle-fill"></i>
+                        {% endif %}
+                        <span>{{ message }}</span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}

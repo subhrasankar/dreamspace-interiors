@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="ds-section-sm bg-beige border-bottom">
+    <div class="container">
+        <span class="ds-eyebrow">Our Story</span>
+        <h1 class="display-5 mb-2">Crafting Calm, Enduring Interiors in West Bengal</h1>
+        <p class="lead text-muted mb-0" style="max-width: 700px;">
+            DreamSpace Interiors is an interior design and spatial decoration practice headquartered in Kolkata, dedicated to harmonising aesthetic warmth with everyday functionality.
+        </p>
+    </div>
+</section>
+
+<section class="ds-section bg-white">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/space-planning.jpg') }}"
+                     alt="Architectural floor plans, stone swatches, and wood samples on the DreamSpace studio desk"
+                     class="img-fluid rounded-4 shadow-sm">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="h2 mb-3">Who We Are</h2>
+                <div class="ds-divider"></div>
+                <p class="text-muted">
+                    Founded to elevate residential and commercial interiors across West Bengal, DreamSpace Interiors brings together interior architects, modular kitchen engineers, lighting specialists, and site supervisors under one roof.
+                </p>
+                <p class="text-muted mb-4">
+                    Recognizing that clients deserve clarity from the very first inquiry, we built our integrated online portal so homeowners and businesses can explore services, submit enquiries, and book conflict-free consultations with complete transparency.
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="ds-card p-3 h-100 bg-beige border-0">
+                            <h3 class="h5 mb-2"><i class="bi bi-bullseye text-gold me-2"></i>Our Mission</h3>
+                            <p class="small text-muted mb-0">
+                                To deliver bespoke, climate-conscious interior environments through transparent planning, skilled craftsmanship, and reliable digital client service.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="ds-card p-3 h-100 bg-beige border-0">
+                            <h3 class="h5 mb-2"><i class="bi bi-eye text-gold me-2"></i>Our Vision</h3>
+                            <p class="small text-muted mb-0">
+                                To be West Bengal's most trusted boutique design studio where timeless materiality meets effortless modern living.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ds-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="ds-eyebrow">Design Approach</span>
+            <h2 class="h1">From First Consultation to Final Styling</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100">
+                    <span class="ds-price-pill mb-3">Step 01</span>
+                    <h3 class="h5 mb-2">Discovery &amp; Spatial Briefing</h3>
+                    <p class="small text-muted mb-0">
+                        We review your floor plan, household or workspace routines, budget parameters, and aesthetic preferences during a structured studio or on-site consultation.
+                    </p>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100">
+                    <span class="ds-price-pill mb-3">Step 02</span>
+                    <h3 class="h5 mb-2">Concept, Materials &amp; 3D Visualization</h3>
+                    <p class="small text-muted mb-0">
+                        Our architects develop balanced 2D layouts, tactile wood-and-stone material boards, lighting schedules, and clear bill-of-quantities estimates.
+                    </p>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100">
+                    <span class="ds-price-pill mb-3">Step 03</span>
+                    <h3 class="h5 mb-2">Precision Execution &amp; Handover</h3>
+                    <p class="small text-muted mb-0">
+                        Experienced craftsmen and site managers oversee modular installation, civil detailing, and soft-furnishing styling until every corner is move-in ready.
+                    </p>
+                </article>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('public.services') }}" class="btn btn-ds-primary me-2">Explore Our Services</a>
+            <a href="{{ url_for('public.contact') }}" class="btn btn-ds-outline">Contact Our Team</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

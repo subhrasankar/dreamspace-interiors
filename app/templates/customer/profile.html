@@ -1,0 +1,88 @@
+{% extends "customer/_layout.html" %}
+
+{% block title %}My Profile | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="mb-4">
+    <span class="ds-eyebrow mb-1">Account Settings</span>
+    <h1 class="h2 mb-1">My Profile &amp; Security</h1>
+    <p class="small text-muted mb-0">Keep your contact details current or update your password.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="ds-card p-4 h-100">
+            <h2 class="h4 mb-3">Personal Information</h2>
+            <form method="POST" action="{{ url_for('customer.profile') }}" class="needs-validation" novalidate>
+                {{ profile_form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ profile_form.full_name.label(class="form-label") }}
+                    {{ profile_form.full_name(class="form-control" + (" is-invalid" if profile_form.full_name.errors else ""), required=True) }}
+                    {% for err in profile_form.full_name.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ profile_form.email.label(class="form-label") }}
+                    {{ profile_form.email(class="form-control" + (" is-invalid" if profile_form.email.errors else ""), type="email", required=True) }}
+                    {% for err in profile_form.email.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ profile_form.phone.label(class="form-label") }}
+                    {{ profile_form.phone(class="form-control" + (" is-invalid" if profile_form.phone.errors else ""), required=True) }}
+                    {% for err in profile_form.phone.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-ds-primary">
+                    <i class="bi bi-check2 me-1"></i>Save Profile Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="ds-card p-4 h-100">
+            <h2 class="h4 mb-3">Change Password</h2>
+            <form method="POST" action="{{ url_for('customer.change_password') }}" class="needs-validation" novalidate>
+                {{ password_form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ password_form.current_password.label(class="form-label") }}
+                    {{ password_form.current_password(class="form-control" + (" is-invalid" if password_form.current_password.errors else ""), required=True) }}
+                    {% for err in password_form.current_password.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ password_form.new_password.label(class="form-label") }}
+                    {{ password_form.new_password(class="form-control" + (" is-invalid" if password_form.new_password.errors else ""), minlength=8, required=True) }}
+                    {% for err in password_form.new_password.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ password_form.confirm_new_password.label(class="form-label") }}
+                    {{ password_form.confirm_new_password(class="form-control" + (" is-invalid" if password_form.confirm_new_password.errors else ""), required=True, **{"data-password-confirm": "password-new_password"}) }}
+                    <div id="password-confirm_new_password-match-feedback" aria-live="polite"></div>
+                    {% for err in password_form.confirm_new_password.errors %}
+                        <div class="invalid-feedback d-block">{{ err }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-ds-outline">
+                    <i class="bi bi-shield-lock me-1"></i>Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

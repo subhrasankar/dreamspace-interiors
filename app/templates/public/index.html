@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}DreamSpace Interiors | Architectural &amp; Interior Design Studio in West Bengal{% endblock %}
+
+{% block flash_container %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="ds-hero">
+    <img src="{{ url_for('static', filename='images/hero-interior.jpg') }}"
+         alt="Sunlit contemporary living room designed by DreamSpace Interiors with warm beige walls and oak accents"
+         class="ds-hero-bg">
+    <div class="ds-hero-overlay">
+        <div class="container">
+            {% include "_partials/flash_messages.html" %}
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="ds-eyebrow">Kolkata &amp; West Bengal Interior Architecture</span>
+                    <h1 class="display-4 fw-bold text-white mb-3">
+                        Timeless Spaces Tailored to How You Live &amp; Work
+                    </h1>
+                    <p class="lead text-light text-opacity-90 mb-4" style="max-width: 640px;">
+                        DreamSpace Interiors blends warm architectural minimalism, bespoke millwork, and functional space planning for homes, modular kitchens, bedrooms, and modern offices across West Bengal.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{{ url_for('public.services') }}" class="btn btn-ds-gold btn-lg">
+                            Explore Services <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        {% if current_user.is_authenticated and not current_user.is_admin %}
+                            <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-calendar-check me-2"></i>Book Consultation
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-calendar-check me-2"></i>Book Consultation
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Business Introduction -->
+<section class="ds-section bg-white border-bottom">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/residential-interior.jpg') }}"
+                     alt="Open-plan residential living and dining interior designed by DreamSpace Interiors"
+                     class="img-fluid rounded-4 shadow-sm">
+            </div>
+            <div class="col-lg-6">
+                <span class="ds-eyebrow">About DreamSpace Interiors</span>
+                <h2 class="h1 mb-2">Thoughtful Design, Transparent Consultation</h2>
+                <div class="ds-divider"></div>
+                <p class="text-muted mb-3">
+                    Based in Salt Lake, Kolkata, DreamSpace Interiors partners with homeowners, families, and businesses across West Bengal to deliver calm, functional, and enduring interiors.
+                </p>
+                <p class="text-muted mb-4">
+                    With our online client portal, you can explore curated design packages, submit detailed project enquiries, reserve consultation slots without back-and-forth phone calls, and track your appointment status in real time.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('public.about') }}" class="btn btn-ds-primary">Discover Our Studio</a>
+                    <a href="{{ url_for('public.contact') }}" class="btn btn-ds-outline">Send an Enquiry</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Interior Design Services -->
+<section class="ds-section">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+            <div>
+                <span class="ds-eyebrow">Our Craft</span>
+                <h2 class="h1 mb-0">Featured Interior Design Services</h2>
+            </div>
+            <a href="{{ url_for('public.services') }}" class="btn btn-ds-outline btn-sm">
+                View All Services <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        {% if featured_services %}
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-md-6 col-lg-4">
+                <article class="ds-card ds-card-hover h-100 d-flex flex-column">
+                    <img src="{{ service.image_url }}" alt="{{ service.service_name }}" class="ds-service-img">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="mb-2">
+                            <span class="ds-price-pill">Starting {{ service.formatted_price }}</span>
+                        </div>
+                        <h3 class="h4 mb-2">{{ service.service_name }}</h3>
+                        <p class="text-muted small flex-grow-1 mb-3">{{ service.short_description or service.description[:130] ~ '...' }}</p>
+                        <div class="d-flex gap-2 pt-2 border-top">
+                            <a href="{{ url_for('public.service_detail', service_id=service.id) }}" class="btn btn-ds-outline btn-sm flex-grow-1">
+                                View Details
+                            </a>
+                            {% if current_user.is_authenticated and not current_user.is_admin %}
+                                <a href="{{ url_for('customer.book_appointment', service_id=service.id) }}" class="btn btn-ds-gold btn-sm flex-grow-1">
+                                    Book
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('auth.login', next=url_for('customer.book_appointment', service_id=service.id)) }}" class="btn btn-ds-gold btn-sm flex-grow-1">
+                                    Book
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="ds-card p-5 text-center">
+            <p class="text-muted mb-0">Our design service catalogue is currently being updated. Please check back shortly.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="ds-section bg-beige">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="ds-eyebrow">The DreamSpace Standard</span>
+            <h2 class="h1">Why Homeowners &amp; Businesses Choose Us</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <article class="ds-card p-4 h-100">
+                    <div class="ds-stat-icon mb-3"><i class="bi bi-compass"></i></div>
+                    <h3 class="h5 mb-2">Human-Centric Spatial Flow</h3>
+                    <p class="small text-muted mb-0">Every layout maximizes daylight, cross-ventilation, and effortless daily movement tailored to Bengal climates.</p>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="ds-card p-4 h-100">
+                    <div class="ds-stat-icon mb-3"><i class="bi bi-layers"></i></div>
+                    <h3 class="h5 mb-2">Curated Material Quality</h3>
+                    <p class="small text-muted mb-0">From BWP marine-grade modular carcasses to natural stone and brushed brass, every material is specified transparently.</p>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="ds-card p-4 h-100">
+                    <div class="ds-stat-icon mb-3"><i class="bi bi-calendar2-check"></i></div>
+                    <h3 class="h5 mb-2">Streamlined Online Booking</h3>
+                    <p class="small text-muted mb-0">Reserve conflict-free consultation slots online and monitor your appointment confirmation directly in your portal.</p>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <article class="ds-card p-4 h-100">
+                    <div class="ds-stat-icon mb-3"><i class="bi bi-shield-check"></i></div>
+                    <h3 class="h5 mb-2">Clear Milestones &amp; Support</h3>
+                    <p class="small text-muted mb-0">Centralised enquiry tracking ensures no client question, scope detail, or studio response is ever misplaced.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Illustrative Client Testimonials -->
+<section class="ds-section bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="ds-eyebrow">Illustrative Client Feedback (Demo Content)</span>
+            <h2 class="h1">Designed for Real Living</h2>
+            <p class="small text-muted">The testimonials below are illustrative demonstration examples representing typical residential and commercial engagements.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <p class="fst-italic text-muted mb-4">
+                        "DreamSpace transformed our 3BHK in New Town with warm oak wardrobes and a seamless modular kitchen. Booking our design review online saved us weeks of follow-ups."
+                    </p>
+                    <div class="border-top pt-3">
+                        <strong class="d-block">Anirban &amp; Moumita Sen</strong>
+                        <span class="small text-muted">Illustrative Demo Client &bull; Residential Interior</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <p class="fst-italic text-muted mb-4">
+                        "Their space planning team reorganized our Sector V studio so natural light reaches every desk while giving our client lounge a refined architectural presence."
+                    </p>
+                    <div class="border-top pt-3">
+                        <strong class="d-block">Ritwik Chatterjee</strong>
+                        <span class="small text-muted">Illustrative Demo Client &bull; Office Interior</span>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="ds-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <p class="fst-italic text-muted mb-4">
+                        "From our initial enquiry response to the final stone countertop selection, every milestone was transparent and stress-free."
+                    </p>
+                    <div class="border-top pt-3">
+                        <strong class="d-block">Debolina Mukherjee</strong>
+                        <span class="small text-muted">Illustrative Demo Client &bull; Modular Kitchen</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="ds-section bg-charcoal text-white">
+    <div class="container text-center">
+        <span class="ds-eyebrow">Begin Your Project</span>
+        <h2 class="h1 text-white mb-3">Ready to Reimagine Your Space?</h2>
+        <p class="text-light text-opacity-75 mx-auto mb-4" style="max-width: 600px;">
+            Schedule a one-on-one consultation with our design architects or send us an enquiry about your apartment, home renovation, or workspace.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            {% if current_user.is_authenticated and not current_user.is_admin %}
+                <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-gold btn-lg">Book an Appointment</a>
+            {% else %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-ds-gold btn-lg">Register &amp; Book Consultation</a>
+            {% endif %}
+            <a href="{{ url_for('public.contact') }}" class="btn btn-outline-light btn-lg">Contact the Studio</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

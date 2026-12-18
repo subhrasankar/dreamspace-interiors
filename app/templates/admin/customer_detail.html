@@ -1,0 +1,96 @@
+{% extends "admin/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}{{ customer.full_name }} | Customer Details{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+    <a href="{{ url_for('admin.customers') }}" class="small text-decoration-none">&larr; Back to Manage Customers</a>
+    <h1 class="h2 mt-1 mb-0">{{ customer.full_name }}</h1>
+</div>
+
+<div class="ds-card p-4 mb-4">
+    <h2 class="h5 mb-3">Customer Profile Summary</h2>
+    <div class="row g-3 small">
+        <div class="col-sm-6 col-lg-3">
+            <span class="text-muted d-block">Customer ID</span>
+            <strong>#{{ customer.id }}</strong>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <span class="text-muted d-block">Email Address</span>
+            <strong>{{ customer.email }}</strong>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <span class="text-muted d-block">Phone Number</span>
+            <strong>{{ customer.phone }}</strong>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <span class="text-muted d-block">Registered On</span>
+            <strong>{{ customer.created_at.strftime('%d %b %Y') }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="ds-card overflow-hidden h-100">
+            <div class="p-4 border-bottom">
+                <h2 class="h5 mb-0">Customer Appointments ({{ appointments|length }})</h2>
+            </div>
+            {% if appointments %}
+            <div class="table-responsive">
+                <table class="table ds-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Service</th>
+                            <th>Date &amp; Time</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in appointments %}
+                        <tr>
+                            <td class="fw-semibold">#{{ appt.id }}</td>
+                            <td class="small">{{ appt.service.service_name }}</td>
+                            <td class="small">{{ appt.appointment_date.strftime('%d %b %Y') }} &bull; {{ appt.appointment_time }}</td>
+                            <td>{{ status_badge(appt.status) }}</td>
+                            <td class="text-end">
+                                <a href="{{ url_for('admin.appointment_detail', appointment_id=appt.id) }}" class="btn btn-ds-outline btn-sm">Open</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted small">No appointments booked by this customer.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="ds-card overflow-hidden h-100">
+            <div class="p-4 border-bottom">
+                <h2 class="h5 mb-0">Customer Enquiries ({{ enquiries|length }})</h2>
+            </div>
+            {% if enquiries %}
+            <div class="list-group list-group-flush">
+                {% for enq in enquiries %}
+                <a href="{{ url_for('admin.enquiry_detail', enquiry_id=enq.id) }}" class="list-group-item list-group-item-action p-3">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <strong class="small">{{ enq.subject }}</strong>
+                        {{ status_badge(enq.status) }}
+                    </div>
+                    <div class="small text-muted mt-1">{{ enq.created_at.strftime('%d %b %Y') }}</div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted small">No enquiries submitted by this customer.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

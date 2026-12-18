@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content_wrapper %}
+<div class="ds-dashboard-shell">
+    <aside class="ds-sidebar" aria-label="Customer dashboard navigation">
+        <div class="px-2 pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+            <span class="ds-sidebar-title d-block px-0 pb-1">Client Portal</span>
+            <div class="fw-semibold text-white">{{ current_user.full_name }}</div>
+            <div class="small text-light text-opacity-50 text-truncate">{{ current_user.email }}</div>
+        </div>
+
+        <nav class="nav flex-column flex-grow-1">
+            <a href="{{ url_for('customer.dashboard') }}" class="ds-sidebar-link {% if request.endpoint == 'customer.dashboard' %}active{% endif %}">
+                <i class="bi bi-grid"></i><span>Overview</span>
+            </a>
+            <a href="{{ url_for('customer.browse_services') }}" class="ds-sidebar-link {% if request.endpoint == 'customer.browse_services' %}active{% endif %}">
+                <i class="bi bi-collection"></i><span>Browse Services</span>
+            </a>
+            <a href="{{ url_for('customer.book_appointment') }}" class="ds-sidebar-link {% if request.endpoint == 'customer.book_appointment' %}active{% endif %}">
+                <i class="bi bi-calendar-plus"></i><span>Book Appointment</span>
+            </a>
+            <a href="{{ url_for('customer.appointments') }}" class="ds-sidebar-link {% if request.endpoint in ('customer.appointments', 'customer.appointment_detail') %}active{% endif %}">
+                <i class="bi bi-calendar-check"></i><span>My Appointments</span>
+            </a>
+            <a href="{{ url_for('customer.enquiries') }}" class="ds-sidebar-link {% if request.endpoint in ('customer.enquiries', 'customer.enquiry_detail') %}active{% endif %}">
+                <i class="bi bi-chat-left-text"></i><span>My Enquiries</span>
+            </a>
+            <a href="{{ url_for('customer.profile') }}" class="ds-sidebar-link {% if request.endpoint in ('customer.profile', 'customer.change_password') %}active{% endif %}">
+                <i class="bi bi-person-gear"></i><span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="ds-sidebar-link text-warning">
+                    <i class="bi bi-box-arrow-right"></i><span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="ds-dashboard-main">
+        {% include "_partials/flash_messages.html" %}
+        {% block customer_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

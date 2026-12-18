@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="ds-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="ds-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="ds-eyebrow">Client Registration</span>
+                        <h1 class="h2 mb-2">Create Your DreamSpace Account</h1>
+                        <p class="small text-muted mb-0">
+                            Register to book interior design consultations, manage enquiries, and track appointment confirmations online.
+                        </p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.register') }}" class="needs-validation" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.full_name.label(class="form-label") }}
+                            {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else ""), placeholder="e.g., Arjun Chatterjee", required=True) }}
+                            {% for err in form.full_name.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), type="email", placeholder="you@example.com", required=True) }}
+                            {% for err in form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.phone.label(class="form-label") }}
+                            {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), placeholder="+91 98300 12345", required=True) }}
+                            {% for err in form.phone.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.password.label(class="form-label") }}
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Minimum 8 characters", minlength=8, required=True) }}
+                            {% for err in form.password.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form.confirm_password.label(class="form-label") }}
+                            {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), placeholder="Re-enter your password", required=True, **{"data-password-confirm": "password"}) }}
+                            <div id="confirm_password-match-feedback" aria-live="polite"></div>
+                            {% for err in form.confirm_password.errors %}
+                                <div class="invalid-feedback d-block">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-ds-primary w-100 btn-lg mb-3">
+                            <i class="bi bi-person-plus me-2"></i>Create Account
+                        </button>
+
+                        <p class="text-center small text-muted mb-0">
+                            Already registered?
+                            <a href="{{ url_for('auth.login') }}" class="fw-semibold text-decoration-none">Sign in here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

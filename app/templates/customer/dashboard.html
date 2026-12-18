@@ -1,0 +1,143 @@
+{% extends "customer/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}Customer Overview | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="ds-eyebrow mb-1">Welcome Back</span>
+        <h1 class="h2 mb-1">Hello, {{ current_user.full_name }}</h1>
+        <p class="text-muted small mb-0">Track your interior design consultations, enquiries, and studio updates.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-gold">
+            <i class="bi bi-calendar-plus me-1"></i>Book Appointment
+        </a>
+        <a href="{{ url_for('customer.enquiries') }}" class="btn btn-ds-outline">
+            <i class="bi bi-chat-dots me-1"></i>Submit Enquiry
+        </a>
+    </div>
+</div>
+
+<!-- Live Statistics -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="ds-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="small text-muted">Total Appointments</div>
+                <div class="ds-stat-value">{{ total_appointments }}</div>
+            </div>
+            <span class="ds-stat-icon"><i class="bi bi-calendar-week"></i></span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="ds-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="small text-muted">Pending Approval</div>
+                <div class="ds-stat-value">{{ pending_appointments }}</div>
+            </div>
+            <span class="ds-stat-icon"><i class="bi bi-hourglass-split"></i></span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="ds-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="small text-muted">Confirmed Slots</div>
+                <div class="ds-stat-value">{{ confirmed_appointments }}</div>
+            </div>
+            <span class="ds-stat-icon"><i class="bi bi-check2-circle"></i></span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="ds-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <div class="small text-muted">Total Enquiries</div>
+                <div class="ds-stat-value">{{ total_enquiries }}</div>
+            </div>
+            <span class="ds-stat-icon"><i class="bi bi-envelope-paper"></i></span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Appointment Activity -->
+    <div class="col-lg-8">
+        <div class="ds-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Recent Appointment Activity</h2>
+                <a href="{{ url_for('customer.appointments') }}" class="small text-decoration-none fw-semibold">View All</a>
+            </div>
+
+            {% if recent_appointments %}
+            <div class="table-responsive">
+                <table class="table ds-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Service</th>
+                            <th>Date &amp; Time</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in recent_appointments %}
+                        <tr>
+                            <td class="fw-semibold">#{{ appt.id }}</td>
+                            <td>{{ appt.service.service_name }}</td>
+                            <td>
+                                <div>{{ appt.appointment_date.strftime('%d %b %Y') }}</div>
+                                <small class="text-muted">{{ appt.appointment_time }}</small>
+                            </td>
+                            <td>{{ status_badge(appt.status) }}</td>
+                            <td class="text-end">
+                                <a href="{{ url_for('customer.appointment_detail', appointment_id=appt.id) }}" class="btn btn-ds-outline btn-sm">Details</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-calendar-x fs-2 text-muted d-block mb-2"></i>
+                <p class="text-muted small mb-3">You have not booked any interior design consultations yet.</p>
+                <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-primary btn-sm">Book Your First Consultation</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Recent Enquiries -->
+    <div class="col-lg-4">
+        <div class="ds-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Recent Enquiries</h2>
+                <a href="{{ url_for('customer.enquiries') }}" class="small text-decoration-none fw-semibold">View All</a>
+            </div>
+
+            {% if recent_enquiries %}
+            <div class="d-flex flex-column gap-3">
+                {% for enq in recent_enquiries %}
+                <div class="p-3 rounded-3 border bg-light bg-opacity-50">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <strong class="small">{{ enq.subject }}</strong>
+                        {{ status_badge(enq.status) }}
+                    </div>
+                    <p class="small text-muted mb-2">{{ enq.message[:85] }}{% if enq.message|length > 85 %}...{% endif %}</p>
+                    <a href="{{ url_for('customer.enquiry_detail', enquiry_id=enq.id) }}" class="small fw-semibold text-decoration-none">Open Details &rarr;</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-chat-square-text fs-2 text-muted d-block mb-2"></i>
+                <p class="text-muted small mb-3">No enquiries submitted yet.</p>
+                <a href="{{ url_for('customer.enquiries') }}" class="btn btn-ds-outline btn-sm">Ask Our Design Team</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

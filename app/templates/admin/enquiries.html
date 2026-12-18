@@ -1,0 +1,73 @@
+{% extends "admin/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}Manage Enquiries | {{ business_name }}{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+    <span class="ds-eyebrow mb-1">Client Communications</span>
+    <h1 class="h2 mb-0">Manage Enquiries</h1>
+</div>
+
+<div class="ds-card p-3 mb-4">
+    <form method="GET" action="{{ url_for('admin.enquiries') }}" class="row g-2 align-items-center">
+        <div class="col-md-6">
+            <label for="admin-enq-search" class="visually-hidden">Search enquiries</label>
+            <input id="admin-enq-search" type="search" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Search subject, message, customer name or email...">
+        </div>
+        <div class="col-md-3">
+            <label for="admin-enq-status" class="visually-hidden">Filter by status</label>
+            <select id="admin-enq-status" name="status" class="form-select form-select-sm">
+                <option value="">All Statuses</option>
+                {% for st in valid_statuses %}
+                    <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-ds-primary btn-sm flex-grow-1">Filter</button>
+            <a href="{{ url_for('admin.enquiries') }}" class="btn btn-ds-outline btn-sm">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="ds-card overflow-hidden">
+    {% if enquiries %}
+    <div class="table-responsive">
+        <table class="table ds-table mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Subject &amp; Message</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enq in enquiries %}
+                <tr>
+                    <td class="fw-semibold">#{{ enq.id }}</td>
+                    <td>{{ enq.customer_name }}</td>
+                    <td class="small">{{ enq.customer_email }}</td>
+                    <td>
+                        <div class="fw-medium">{{ enq.subject }}</div>
+                        <small class="text-muted">{{ enq.message[:65] }}{% if enq.message|length > 65 %}...{% endif %}</small>
+                    </td>
+                    <td class="small text-muted">{{ enq.created_at.strftime('%d %b %Y') }}</td>
+                    <td>{{ status_badge(enq.status) }}</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('admin.enquiry_detail', enquiry_id=enq.id) }}" class="btn btn-ds-primary btn-sm">View / Respond</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="p-5 text-center text-muted">No enquiries matched your filters.</div>
+    {% endif %}
+</div>
+{% endblock %}

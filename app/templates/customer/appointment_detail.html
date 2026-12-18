@@ -1,0 +1,62 @@
+{% extends "customer/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}Appointment #{{ appointment.id }} | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <a href="{{ url_for('customer.appointments') }}" class="small text-decoration-none">&larr; Back to My Appointments</a>
+        <h1 class="h2 mt-1 mb-0">Appointment #{{ appointment.id }}</h1>
+    </div>
+    <div>{{ status_badge(appointment.status) }}</div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="ds-card p-4">
+            <h2 class="h4 mb-3">Consultation Summary</h2>
+            <dl class="row mb-0 gy-3">
+                <dt class="col-sm-4 text-muted">Interior Service</dt>
+                <dd class="col-sm-8 fw-semibold">{{ appointment.service.service_name }}</dd>
+
+                <dt class="col-sm-4 text-muted">Appointment Date</dt>
+                <dd class="col-sm-8">{{ appointment.appointment_date.strftime('%A, %d %B %Y') }}</dd>
+
+                <dt class="col-sm-4 text-muted">Time Slot</dt>
+                <dd class="col-sm-8">{{ appointment.appointment_time }}</dd>
+
+                <dt class="col-sm-4 text-muted">Contact Phone</dt>
+                <dd class="col-sm-8">{{ appointment.phone }}</dd>
+
+                <dt class="col-sm-4 text-muted">Booked On</dt>
+                <dd class="col-sm-8">{{ appointment.created_at.strftime('%d %b %Y, %I:%M %p') }} UTC</dd>
+
+                <dt class="col-sm-4 text-muted">Your Requirements</dt>
+                <dd class="col-sm-8">{{ appointment.requirements or 'No additional notes provided.' }}</dd>
+
+                {% if appointment.admin_notes %}
+                <dt class="col-sm-4 text-muted">Studio Notes</dt>
+                <dd class="col-sm-8"><div class="p-3 rounded-3 bg-beige">{{ appointment.admin_notes }}</div></dd>
+                {% endif %}
+            </dl>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="ds-card p-4">
+            <h2 class="h5 mb-3">Actions</h2>
+            {% if appointment.status in ('PENDING', 'CONFIRMED') %}
+                <p class="small text-muted">Need to release this time slot? You can cancel this consultation below.</p>
+                <form method="POST" action="{{ url_for('customer.cancel_appointment', appointment_id=appointment.id) }}" data-confirm="Cancel Appointment #{{ appointment.id }}?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-danger w-100">Cancel Appointment</button>
+                </form>
+            {% else %}
+                <p class="small text-muted mb-3">This appointment is marked as <strong>{{ appointment.status }}</strong>.</p>
+                <a href="{{ url_for('customer.book_appointment', service_id=appointment.service_id) }}" class="btn btn-ds-gold w-100">Book Another Consultation</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

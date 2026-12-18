@@ -1,0 +1,45 @@
+{% extends "customer/_layout.html" %}
+
+{% block title %}Browse Services | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="ds-eyebrow mb-1">Studio Offerings</span>
+        <h1 class="h2 mb-0">Browse Interior Design Services</h1>
+    </div>
+    <form method="GET" action="{{ url_for('customer.browse_services') }}" class="d-flex gap-2" role="search">
+        <label for="customer-service-search" class="visually-hidden">Search services</label>
+        <input id="customer-service-search" type="search" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Filter services...">
+        <button type="submit" class="btn btn-ds-primary btn-sm">Search</button>
+    </form>
+</div>
+
+{% if services %}
+<div class="row g-4">
+    {% for service in services %}
+    <div class="col-md-6 col-xl-4">
+        <article class="ds-card ds-card-hover h-100 d-flex flex-column">
+            <img src="{{ service.image_url }}" alt="{{ service.service_name }}" class="ds-service-img">
+            <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="mb-2">
+                    <span class="ds-price-pill">Starting {{ service.formatted_price }}</span>
+                </div>
+                <h2 class="h4 mb-2">{{ service.service_name }}</h2>
+                <p class="small text-muted flex-grow-1 mb-3">{{ service.short_description or service.description[:130] ~ '...' }}</p>
+                <div class="d-flex gap-2 pt-2 border-top">
+                    <a href="{{ url_for('public.service_detail', service_id=service.id) }}" class="btn btn-ds-outline btn-sm flex-grow-1">Details</a>
+                    <a href="{{ url_for('customer.book_appointment', service_id=service.id) }}" class="btn btn-ds-gold btn-sm flex-grow-1">Book Slot</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="ds-card p-5 text-center">
+    <p class="text-muted mb-2">No active services matched your search.</p>
+    <a href="{{ url_for('customer.browse_services') }}" class="btn btn-ds-primary btn-sm">Show All Services</a>
+</div>
+{% endif %}
+{% endblock %}

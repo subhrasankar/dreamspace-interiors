@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="ds-section-sm bg-beige border-bottom">
+    <div class="container">
+        <span class="ds-eyebrow">Get In Touch</span>
+        <h1 class="display-5 mb-2">Contact DreamSpace Interiors</h1>
+        <p class="text-muted mb-0" style="max-width: 650px;">
+            Submit a service enquiry, request a preliminary estimate, or ask our Kolkata studio about residential or commercial availability.
+        </p>
+    </div>
+</section>
+
+<section class="ds-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <div class="ds-card p-4 p-md-5">
+                    <h2 class="h3 mb-1">Send Us an Enquiry</h2>
+                    <p class="small text-muted mb-4">All enquiries are stored in our studio database and reviewed promptly by our design coordinators.</p>
+
+                    <form method="POST" action="{{ url_for('public.contact') }}" class="needs-validation" data-prevent-double-submit novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ form.name.label(class="form-label") }}
+                                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Your full name") }}
+                                {% for err in form.name.errors %}
+                                    <div class="invalid-feedback d-block">{{ err }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.email.label(class="form-label") }}
+                                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+                                {% for err in form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ err }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.phone.label(class="form-label") }}
+                                {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), placeholder="+91 98300 12345") }}
+                                {% for err in form.phone.errors %}
+                                    <div class="invalid-feedback d-block">{{ err }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.subject.label(class="form-label") }}
+                                {{ form.subject(class="form-control" + (" is-invalid" if form.subject.errors else ""), placeholder="e.g., 3BHK Modular Kitchen Enquiry") }}
+                                {% for err in form.subject.errors %}
+                                    <div class="invalid-feedback d-block">{{ err }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-12">
+                                {{ form.message.label(class="form-label") }}
+                                {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else ""), rows=5, placeholder="Tell us about your property location, approximate area, and timeline...") }}
+                                {% for err in form.message.errors %}
+                                    <div class="invalid-feedback d-block">{{ err }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-ds-primary btn-lg">
+                                    <i class="bi bi-send me-2"></i>Send Enquiry
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="ds-card p-4 mb-4">
+                    <h2 class="h4 mb-3">Studio Location &amp; Hours</h2>
+                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                        <li class="d-flex gap-3">
+                            <span class="ds-stat-icon flex-shrink-0"><i class="bi bi-geo-alt"></i></span>
+                            <div>
+                                <strong class="d-block">Design Studio Address</strong>
+                                <span class="small text-muted">{{ business_location }}</span>
+                            </div>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <span class="ds-stat-icon flex-shrink-0"><i class="bi bi-telephone"></i></span>
+                            <div>
+                                <strong class="d-block">Telephone</strong>
+                                <span class="small text-muted">{{ business_phone }}</span>
+                            </div>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <span class="ds-stat-icon flex-shrink-0"><i class="bi bi-envelope"></i></span>
+                            <div>
+                                <strong class="d-block">Email</strong>
+                                <span class="small text-muted">{{ business_email }}</span>
+                            </div>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <span class="ds-stat-icon flex-shrink-0"><i class="bi bi-clock"></i></span>
+                            <div>
+                                <strong class="d-block">Studio Consultation Hours</strong>
+                                <span class="small text-muted">Monday – Saturday: 10:00 AM – 6:30 PM IST</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="ds-card p-4 bg-beige border-0">
+                    <h3 class="h5 mb-2">Prefer Booking a Specific Slot?</h3>
+                    <p class="small text-muted mb-3">
+                        Registered customers can pick an exact consultation date and time slot and track real-time confirmation status.
+                    </p>
+                    {% if current_user.is_authenticated and not current_user.is_admin %}
+                        <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-gold w-100">Go to Appointment Booking</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-ds-gold w-100">Register to Book Online</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

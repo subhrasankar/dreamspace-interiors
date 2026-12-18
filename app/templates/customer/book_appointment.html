@@ -1,0 +1,98 @@
+{% extends "customer/_layout.html" %}
+
+{% block title %}Book Appointment | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="mb-4">
+    <span class="ds-eyebrow mb-1">Consultation Scheduling</span>
+    <h1 class="h2 mb-1">Book an Interior Design Appointment</h1>
+    <p class="text-muted small mb-0">
+        Select your desired service, preferred date, and an open consultation time slot. All requests start with status <strong>PENDING</strong> until confirmed by our studio.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="ds-card p-4 p-md-5">
+            {% if active_services %}
+            <form method="POST" action="{{ url_for('customer.book_appointment') }}" class="needs-validation" data-prevent-double-submit novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.customer_name.label(class="form-label") }}
+                        {{ form.customer_name(class="form-control bg-light" + (" is-invalid" if form.customer_name.errors else ""), readonly=True) }}
+                        {% for err in form.customer_name.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.phone.label(class="form-label") }}
+                        {{ form.phone(class="form-control" + (" is-invalid" if form.phone.errors else ""), required=True) }}
+                        {% for err in form.phone.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.service_id.label(class="form-label") }}
+                        {{ form.service_id(class="form-select" + (" is-invalid" if form.service_id.errors else ""), required=True) }}
+                        {% for err in form.service_id.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.appointment_date.label(class="form-label") }}
+                        {{ form.appointment_date(class="form-control" + (" is-invalid" if form.appointment_date.errors else ""), type="date", min=min_date, required=True) }}
+                        {% for err in form.appointment_date.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-6">
+                        {{ form.appointment_time.label(class="form-label") }}
+                        {{ form.appointment_time(class="form-select" + (" is-invalid" if form.appointment_time.errors else ""), required=True, **{"data-taken-slots": taken_slots_by_date|tojson}) }}
+                        <div id="slot-availability-hint" class="form-text">Select a date to view open consultation times.</div>
+                        {% for err in form.appointment_time.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12">
+                        {{ form.requirements.label(class="form-label") }}
+                        {{ form.requirements(class="form-control" + (" is-invalid" if form.requirements.errors else ""), rows=4, placeholder="Share property address/city in West Bengal, square footage, rooms involved, or style preferences...") }}
+                        {% for err in form.requirements.errors %}
+                            <div class="invalid-feedback d-block">{{ err }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-12 pt-2">
+                        <button type="submit" class="btn btn-ds-gold btn-lg">
+                            <i class="bi bi-calendar-check me-2"></i>Submit Appointment Request
+                        </button>
+                    </div>
+                </div>
+            </form>
+            {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted mb-0">No active services are currently available for booking. Please send an enquiry via the contact page.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <aside class="ds-card p-4 bg-beige border-0">
+            <h2 class="h5 mb-3"><i class="bi bi-info-circle text-gold me-2"></i>Booking Guidelines</h2>
+            <ul class="small text-muted d-flex flex-column gap-2 ps-3 mb-0">
+                <li>Appointments cannot be scheduled for past dates.</li>
+                <li>Each consultation time slot accommodates one dedicated client session at a time to ensure undivided architect attention.</li>
+                <li>Once submitted, you can monitor status changes (Pending, Confirmed, Completed, Cancelled) in <strong>My Appointments</strong>.</li>
+                <li>Need to reschedule? You may cancel a pending or confirmed request and book a new slot.</li>
+            </ul>
+        </aside>
+    </div>
+</div>
+{% endblock %}

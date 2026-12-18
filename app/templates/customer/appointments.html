@@ -1,0 +1,83 @@
+{% extends "customer/_layout.html" %}
+{% from "_partials/status_badge.html" import status_badge %}
+
+{% block title %}My Appointments | {{ business_name }}{% endblock %}
+
+{% block customer_content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="ds-eyebrow mb-1">Consultation History</span>
+        <h1 class="h2 mb-0">My Appointments</h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+        <form method="GET" action="{{ url_for('customer.appointments') }}" class="d-flex gap-2">
+            <label for="customer-appt-status" class="visually-hidden">Filter by status</label>
+            <select id="customer-appt-status" name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">All Statuses</option>
+                {% for st in valid_statuses %}
+                    <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+        </form>
+        <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-gold btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>New Booking
+        </a>
+    </div>
+</div>
+
+<div class="ds-card overflow-hidden">
+    {% if appointments %}
+    <div class="table-responsive">
+        <table class="table ds-table mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Service Name</th>
+                    <th>Appointment Date</th>
+                    <th>Time</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td class="fw-semibold">#{{ appt.id }}</td>
+                    <td>{{ appt.service.service_name }}</td>
+                    <td>{{ appt.appointment_date.strftime('%d %b %Y') }}</td>
+                    <td>{{ appt.appointment_time }}</td>
+                    <td class="small text-muted">{{ appt.created_at.strftime('%d %b %Y') }}</td>
+                    <td>{{ status_badge(appt.status) }}</td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <a href="{{ url_for('customer.appointment_detail', appointment_id=appt.id) }}" class="btn btn-ds-outline btn-sm">Details</a>
+                            {% if appt.status in ('PENDING', 'CONFIRMED') %}
+                            <form method="POST" action="{{ url_for('customer.cancel_appointment', appointment_id=appt.id) }}" data-confirm="Are you sure you want to cancel Appointment #{{ appt.id }}?">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="p-5 text-center">
+        <i class="bi bi-calendar2 fs-1 text-muted d-block mb-2"></i>
+        <h2 class="h5 mb-2">No Appointments Found</h2>
+        <p class="small text-muted mb-3">
+            {% if status_filter %}
+                You do not have any appointments with status "{{ status_filter }}".
+            {% else %}
+                You haven't scheduled a consultation yet.
+            {% endif %}
+        </p>
+        <a href="{{ url_for('customer.book_appointment') }}" class="btn btn-ds-primary btn-sm">Book Consultation</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

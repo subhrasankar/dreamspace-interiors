@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services | {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="ds-section-sm bg-beige border-bottom">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-7">
+                <span class="ds-eyebrow">Service Catalogue</span>
+                <h1 class="display-5 mb-2">Interior Design Services</h1>
+                <p class="text-muted mb-0">
+                    Browse our residential, modular kitchen, workspace, and renovation services. Select any service to view deliverables or reserve a consultation.
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <form method="GET" action="{{ url_for('public.services') }}" class="d-flex gap-2" role="search">
+                    <label for="service-search" class="visually-hidden">Search services</label>
+                    <input id="service-search" type="search" name="q" value="{{ search_query }}" class="form-control" placeholder="Search kitchens, bedrooms, offices...">
+                    <button type="submit" class="btn btn-ds-primary">Search</button>
+                    {% if search_query %}
+                        <a href="{{ url_for('public.services') }}" class="btn btn-ds-outline">Reset</a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ds-section">
+    <div class="container">
+        {% if services %}
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <article class="ds-card ds-card-hover h-100 d-flex flex-column">
+                    <img src="{{ service.image_url }}" alt="{{ service.service_name }}" class="ds-service-img">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
+                            <span class="ds-price-pill">Starting {{ service.formatted_price }}</span>
+                        </div>
+                        <h2 class="h4 mb-2">{{ service.service_name }}</h2>
+                        <p class="text-muted small mb-2">{{ service.short_description or service.description[:140] ~ '...' }}</p>
+                        <p class="small text-brown mb-3"><i class="bi bi-info-circle me-1"></i>{{ service.consultation_info }}</p>
+                        <div class="d-flex gap-2 mt-auto pt-3 border-top">
+                            <a href="{{ url_for('public.service_detail', service_id=service.id) }}" class="btn btn-ds-outline btn-sm flex-grow-1">
+                                View Details
+                            </a>
+                            {% if current_user.is_authenticated and not current_user.is_admin %}
+                                <a href="{{ url_for('customer.book_appointment', service_id=service.id) }}" class="btn btn-ds-gold btn-sm flex-grow-1">
+                                    Book Consultation
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('auth.login', next=url_for('customer.book_appointment', service_id=service.id)) }}" class="btn btn-ds-gold btn-sm flex-grow-1">
+                                    Book Consultation
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="ds-card p-5 text-center">
+            <i class="bi bi-search fs-1 text-gold d-block mb-3"></i>
+            <h2 class="h4 mb-2">No matching services found</h2>
+            <p class="text-muted mb-3">No active interior design services matched "{{ search_query }}".</p>
+            <a href="{{ url_for('public.services') }}" class="btn btn-ds-primary">Show All Services</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 # DreamSpace Interiors – Service Enquiry & Appointment Booking Management System
 
-A full-stack, database-driven web application built with **Python, Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Bootstrap 5**, and **PostgreSQL / SQLite** for **DreamSpace Interiors** (West Bengal, India).
+A full-stack, database-driven web application built with **Python, Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Bootstrap 5**, and **PostgreSQL / SQLite** for **DreamSpace Interiors** ( Premium, India).
 
 The platform replaces scattered telephone calls, WhatsApp messages, and manual registers with a centralised relational database, customer self-service consultation booking, and a role-protected administrator dashboard.
 

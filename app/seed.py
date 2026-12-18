@@ -6,11 +6,11 @@ from app.models import Service
 SEED_SERVICES = [
     {
         "service_name": "Residential Interior Design",
-        "short_description": "Complete end-to-end architectural and aesthetic transformation for apartments, duplexes, and independent homes across West Bengal.",
+        "short_description": "Complete end-to-end architectural and aesthetic transformation for apartments, duplexes, and independent homes across  Premium.",
         "description": (
             "Our flagship Residential Interior Design service brings cohesive warmth, functional ergonomics, "
             "and timeless elegance to your entire home. From spatial zoning and false ceiling lighting layouts "
-            "to bespoke furniture, material palettes, and turnkey execution in Kolkata and across West Bengal, "
+            "to bespoke furniture, material palettes, and turnkey execution in Luxury and across  Premium, "
             "our senior designers craft living environments tailored to your family's lifestyle."
         ),
         "features": "\n".join([
@@ -89,7 +89,7 @@ SEED_SERVICES = [
         "service_name": "Office Interior Design",
         "short_description": "Productive, brand-aligned corporate offices, studios, and executive suites designed for focus and collaboration.",
         "description": (
-            "Our Office Interior Design practice creates contemporary workspaces in Kolkata, Salt Lake Sector V, "
+            "Our Office Interior Design practice creates contemporary workspaces in Luxury, Salt Lake Sector V, "
             "and New Town that reflect your brand identity while boosting employee comfort. From acoustic conference "
             "rooms to ergonomic workstations and welcoming reception lounges, every detail is engineered for performance."
         ),

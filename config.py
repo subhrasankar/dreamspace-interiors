@@ -47,7 +47,7 @@ class Config:
 
     # Business metadata
     BUSINESS_NAME = "DreamSpace Interiors"
-    BUSINESS_LOCATION = "Salt Lake, Sector V, Kolkata, West Bengal, India"
+    BUSINESS_LOCATION = "Salt Lake, Sector V, Luxury,  Premium, India"
     BUSINESS_EMAIL = "studio@dreamspaceinteriors.in"
     BUSINESS_PHONE = "+91 33 4012 8890"
 
